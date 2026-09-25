@@ -1,0 +1,45 @@
+# Everything this project imports, grouped by what it unlocks.
+# Versions are the ones it is known to run on, not floors.
+#
+#   pip install -r requirements.txt      installs the lot
+#
+# The first two lines alone give a fully working desktop app, including every
+# AI feature — the provider layer falls back to plain urllib when no vendor
+# SDK is present.
+
+# --- core: the desktop app will not start without these ------------------
+PyQt5==5.15.11
+networkx==3.6.1
+
+# --- AI providers (optional) ---------------------------------------------
+# Preferred path for Gemini when present; without it ai_providers talks to the
+# REST API over urllib. OpenAI and Anthropic never needed an SDK.
+google-genai==2.22.0
+
+# --- biometrics: Tools > Compare Faces -----------------------------------
+# First run downloads the buffalo_l model (~280 MB) into ~/.insightface.
+# Do that once before demoing, or the first comparison appears to hang.
+insightface==2.0
+onnxruntime==1.30.0
+opencv-python==5.0.0.93
+numpy==2.5.2
+
+# --- OSINT console -------------------------------------------------------
+# holehe pulls trio and httpx itself; both are pinned here because osint.py
+# imports them directly.
+holehe==1.61
+trio==0.34.0
+httpx==0.28.1
+
+# --- web version (branch `web`) ------------------------------------------
+# Same engine, served over HTTP. Skip these for desktop-only use.
+fastapi==0.141.1
+uvicorn==0.53.0
+pydantic==2.13.5
+
+# --- regression suites ---------------------------------------------------
+# Only needed for tools/suites/t_canvas.py and t_web_shell.py, which drive a
+# real Chrome. They report SKIPPED when this is missing, so the other 17
+# suites run without it. No browser download needed — it uses installed
+# Chrome or Edge.
+playwright==1.63.0

@@ -1,0 +1,10 @@
+sender_name,sender_account,receiver_name,receiver_account,amount,date,transaction_type,receiver_entity_type
+Manoj Dutta,MD-ACC-2201,Blue Star Traders,BST-ACC-7788,900,2018-05-01,UPI,organization
+Manoj Dutta,MD-ACC-2201,Blue Star Traders,BST-ACC-7788,1100,2018-05-08,UPI,organization
+Manoj Dutta,MD-ACC-2201,Blue Star Traders,BST-ACC-7788,950,2018-05-15,UPI,organization
+Manoj Dutta,MD-ACC-2201,Blue Star Traders,BST-ACC-7788,1200,2018-05-22,UPI,organization
+Manoj Dutta,MD-ACC-2201,Blue Star Traders,BST-ACC-7788,1000,2018-05-29,UPI,organization
+Manoj Dutta,MD-ACC-2201,Blue Star Traders,BST-ACC-7788,1050,2018-06-05,UPI,organization
+Manoj Dutta,MD-ACC-2201,Blue Star Traders,BST-ACC-7788,450000,2018-06-09,Bank Transfer,organization
+Kavita Roy,KR-ACC-3391,Sunita Devi,SD-ACC-4482,700,2018-04-10,Cash Deposit,
+Sarbani Das,SB-ACC-5510,Rakesh Adhikary,RA-ACC-6621,1300,2018-04-15,Bank Transfer,

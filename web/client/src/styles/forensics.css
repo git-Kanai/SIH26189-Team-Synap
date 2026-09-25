@@ -1,0 +1,403 @@
+/* Timeline, Movement, Suspicious Patterns, Ask, Case Detail and Find Entity.
+   The shared pieces live in styles.css; this file only refines them.
+   Lengths on the 4px grid, colours only from the palette tokens. */
+
+/* ==========================================================================
+   Case Detail
+   ========================================================================== */
+
+.case-detail {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px 20px;
+}
+.case-detail > * { flex: none; margin: 0; }
+.case-detail .section-label { padding-top: 8px; }
+
+/* The page header: the FIR is the title, where and when it was registered is
+   the quiet line under it, and the two actions sit on the right. */
+.case-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.case-title { flex: 1; min-width: 0; }
+.case-title h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 24px;
+}
+.case-title h2 .mono { font-weight: 500; letter-spacing: 0; }
+.case-title h2.none { color: var(--subtext); }
+.case-where {
+  margin: 2px 0 0;
+  color: var(--subtext);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.case-actions { display: flex; flex: none; gap: 8px; padding-top: 2px; }
+
+/* The fields as a spec sheet, label over value, hairlines between cells.
+   Each cell draws its own right and bottom rule; the frame clips the ones
+   that would double the border at the outer edge. */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  margin: 0;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.field-grid .field {
+  min-width: 0;
+  padding: 8px 12px;
+  box-shadow: 1px 0 0 var(--border-soft), 0 1px 0 var(--border-soft);
+}
+.field-grid dt { line-height: 14px; }
+.field-grid dd {
+  margin: 2px 0 0;
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.field-grid dd.mono { font-size: 12px; }
+.field-grid dd.blank { color: var(--text-faint); }
+
+.case-detail .case-people { min-height: 124px; }
+
+/* ==========================================================================
+   Find Entity
+   ========================================================================== */
+
+.find-entity {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px 20px;
+}
+.find-entity > * { margin: 0; }
+
+/* The search field, in the command bar's dress: glyph, borderless input,
+   and the match count at the far end. */
+.find-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-faint);
+  cursor: text;
+}
+.find-bar:focus-within { border-color: var(--text-faint); }
+.find-bar .line-edit {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+}
+.find-bar .line-edit:focus-visible { outline: none; }
+.find-bar .line-edit::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-left: 8px;
+  background: var(--text-faint);
+  cursor: pointer;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3l-6 6' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3l-6 6' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.find-bar .line-edit::-webkit-search-cancel-button:hover { background: var(--text); }
+.find-count { flex: none; font-size: 10.5px; color: var(--text-faint); white-space: nowrap; }
+.find-hint { flex: none; color: var(--text-faint); font-size: 11.5px; }
+.find-entity .data-table { min-height: 92px; }
+
+/* ==========================================================================
+   Network Timeline
+   ========================================================================== */
+
+/* One compact control bar: label, slider with the years under it, the year
+   shown, and the way back to every year. */
+.year-control {
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 8px 8px 8px 12px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.year-control.has-ticks { padding-bottom: 24px; }
+.year-control > label { flex: none; white-space: nowrap; }
+.year-slider { position: relative; display: flex; align-items: center; }
+.year-slider input[type="range"] { width: 100%; }
+/* The fill is progress through the years, not a confidence floor, so it is
+   neutral rather than the lens's violet-to-amber. */
+.year-slider input[type="range"]::-webkit-slider-runnable-track {
+  background:
+    linear-gradient(var(--text-faint), var(--text-faint)) 0 0 / var(--fill) 100% no-repeat,
+    var(--border);
+}
+.year-slider input[type="range"]::-moz-range-progress { background: var(--text-faint); }
+.year-ticks {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 16px;
+  margin-top: 2px;
+  pointer-events: none;
+}
+.year-ticks span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.year-ticks span.on { color: var(--text); }
+.year-label {
+  flex: none;
+  min-width: 40px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Movement & Meetings
+   ========================================================================== */
+
+.movement-hint {
+  max-width: 80ch;
+  padding: 8px 12px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: inset 2px 0 0 var(--text-faint);
+  color: var(--subtext);
+  font-size: 12px;
+}
+/* The two section titles take the section-label dress every other page uses. */
+.movement .bold-label,
+.movement .bold-label.spaced {
+  margin: 0;
+  padding: 14px 0 5px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.person-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+
+.encounter-strip {
+  flex: none;
+  overflow: hidden;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.strip-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 12px 0;
+  min-width: 0;
+}
+.strip-head .cap { flex: none; }
+.strip-title {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.encounter-strip svg { display: block; font-family: var(--ui); }
+.strip-text { fill: var(--text); }
+.strip-sub { fill: var(--subtext); font-family: var(--mono); }
+.strip-hint {
+  margin: 0;
+  padding: 16px 12px;
+  color: var(--text-faint);
+  font-size: 12px;
+  text-align: center;
+}
+.strip-track { stroke: var(--border); stroke-width: 1; }
+.strip-dot { stroke: var(--panel-bg); stroke-width: 2; }
+/* A co-location is single-source evidence (tower data, 0.55), so the bracket
+   takes that tier's hue — the same amber the canvas draws the link in. */
+.strip-bracket { stroke: var(--tier-single); }
+.strip-bracket-label { fill: var(--tier-single); font-weight: 500; }
+
+/* ==========================================================================
+   Suspicious Patterns
+   ========================================================================== */
+
+.pattern-tally {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.tally {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 14px;
+  border-right: 1px solid var(--border-soft);
+  white-space: nowrap;
+}
+.tally:last-child { border-right: none; }
+.tally b { color: var(--text); font-size: 13px; font-weight: 600; }
+.tally.sev-high b { color: var(--critical); }
+
+.empty-note { color: var(--text-faint); font-size: 12px; }
+
+/* Severity: High is the page's one genuine alarm, Medium borrows the
+   single-source amber, Low stays quiet. */
+.rec-card { --sev: var(--text-faint); }
+.rec-card.sev-high { --sev: var(--critical); }
+.rec-card.sev-medium { --sev: var(--tier-single); }
+
+.rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rec-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.rec-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--sev);
+}
+.rec-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 12px 10px 16px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+button.rec-body:hover { background: var(--elevated); }
+button.rec-body:focus-visible { outline-offset: -2px; }
+.rec-head, .rec-line {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+.sev-chip {
+  justify-self: start;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, var(--sev) 45%, transparent);
+  border-radius: 3px;
+  color: var(--sev);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+.rec-title { color: var(--text); font-size: 12.5px; font-weight: 600; line-height: 1.4; }
+.rec-line .cap { font-size: 9px; }
+.rec-why { color: var(--subtext); font-size: 12px; line-height: 1.45; }
+.rec-action { color: var(--text); font-size: 12px; line-height: 1.45; }
+
+/* ==========================================================================
+   Ask the Case File
+   ========================================================================== */
+
+.ask .scroll-page-body { min-height: 100%; }
+.ask-bar { flex-wrap: nowrap; gap: 8px; }
+.ask-bar .push { height: 32px; padding: 0 16px; }
+.ask-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 6px 0 12px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-faint);
+  cursor: text;
+}
+.ask-field:focus-within { border-color: var(--text-faint); }
+.ask-field .line-edit {
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 12.5px;
+}
+.ask-field .line-edit:focus-visible { outline: none; }
+.ask-field kbd { flex: none; }
+.brief-row { gap: 8px; flex-wrap: nowrap; }
+.brief-row label { flex: none; color: var(--subtext); font-size: 11.5px; white-space: nowrap; }
+.brief-row .combo { max-width: 320px; }
+
+/* The answer: a calm reading surface that takes the rest of the page. */
+.ask-output {
+  flex: 1;
+  min-height: 180px;
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ask-text { display: block; max-width: 76ch; }
+.ask-output.idle, .ask-output.busy { color: var(--text-faint); }

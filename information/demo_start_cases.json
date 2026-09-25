@@ -1,0 +1,135 @@
+{
+  "cases": [
+    {
+      "fir_number": "05/17",
+      "district": "24 North Parganas",
+      "police_station": "Airport PS",
+      "year": "2017",
+      "sections_of_law": [
+        "323",
+        "380",
+        "506",
+        "120B IPC"
+      ],
+      "complainant": {
+        "name": "Ramesh Kumar",
+        "address": "Kalipark, Kolkata"
+      },
+      "accused": [
+        {
+          "name": "Anil Sharma",
+          "relation": "Son of D. Sharma"
+        },
+        {
+          "name": "Rakesh Adhikary",
+          "relation": "Unknown"
+        }
+      ],
+      "victims": [
+        {
+          "name": "Ramesh Kumar",
+          "relation": "Complainant / Victim"
+        }
+      ]
+    },
+    {
+      "fir_number": "12/18",
+      "district": "24 North Parganas",
+      "police_station": "Airport PS",
+      "year": "2018",
+      "sections_of_law": [
+        "379",
+        "411 IPC"
+      ],
+      "complainant": {
+        "name": "Sunita Devi",
+        "address": "Baguiati, Kolkata"
+      },
+      "accused": [
+        {
+          "name": "Anil Sharma",
+          "relation": "Same as above"
+        },
+        {
+          "name": "Manoj Dutta",
+          "relation": "Associate"
+        }
+      ],
+      "victims": [
+        {
+          "name": "Sunita Devi",
+          "relation": "Complainant / Victim"
+        }
+      ]
+    },
+    {
+      "fir_number": "21/19",
+      "district": "24 North Parganas",
+      "police_station": "Baguiati PS",
+      "year": "2019",
+      "sections_of_law": [
+        "392",
+        "397 IPC"
+      ],
+      "complainant": {
+        "name": "Provash Halder",
+        "address": "Baguiati, Kolkata"
+      },
+      "accused": [
+        {
+          "name": "Manoj Dutta",
+          "relation": "Repeat offender"
+        },
+        {
+          "name": "Suresh Yadav",
+          "relation": "Associate of Dutta"
+        }
+      ],
+      "victims": [
+        {
+          "name": "Provash Halder",
+          "relation": "Complainant / Victim"
+        }
+      ]
+    },
+    {
+      "fir_number": "08/20",
+      "district": "24 North Parganas",
+      "police_station": "Airport PS",
+      "year": "2020",
+      "sections_of_law": [
+        "420",
+        "467",
+        "468 IPC"
+      ],
+      "complainant": {
+        "name": "Kavita Roy",
+        "address": "Kalipark, Kolkata"
+      },
+      "accused": [
+        {
+          "name": "Rakesh Adhikary",
+          "relation": "Same as FIR 05/17"
+        },
+        {
+          "name": "Sarbani Das",
+          "relation": "Financier / facilitator"
+        }
+      ],
+      "victims": [
+        {
+          "name": "Kavita Roy",
+          "relation": "Complainant / Victim"
+        }
+      ]
+    }
+  ],
+  "unlinked_people": [],
+  "person_details_extra": {},
+  "manual_links": [],
+  "ingested_records": [],
+  "decisions": {
+    "merges": [],
+    "verifications": []
+  }
+}

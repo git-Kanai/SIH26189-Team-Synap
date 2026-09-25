@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+data/photos/
+data/photos.json
+data/ai_settings.json
+tools/snapshots/
+
+# Python bytecode from the web package
+web/**/__pycache__/

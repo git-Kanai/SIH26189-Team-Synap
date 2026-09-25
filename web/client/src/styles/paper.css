@@ -1,0 +1,279 @@
+/* Paper: the dossier and the case report.
+
+   They print, so the sheet stays white with dark ink in both themes and its
+   type is set in points. Everything around the sheet is app chrome and
+   follows the theme: the toolbar above it is chrome, and the sheet lies on the
+   stage like a page in a print preview.
+
+   Document grammar, shared by both: a masthead closed by a 2px ink rule,
+   section headings in tracked small capitals over a 1px ink rule, figures and
+   identifiers in the mono face with tabular digits, hairline rules between
+   records (rules print; backgrounds may not), and stated absences set as a
+   quiet note rather than an empty box. */
+
+/* ==========================================================================
+   around the sheet: chrome and stage
+   ========================================================================== */
+
+.dossier {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas-bg);
+}
+.dossier-bar, .report-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--border);
+}
+.dossier-bar-label { white-space: nowrap; }
+.dossier-bar-hint {
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+.dossier-scroll, .report-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  background: var(--canvas-bg);
+}
+
+/* ==========================================================================
+   the sheet
+   ========================================================================== */
+
+.paper-page {
+  max-width: 800px;
+  margin-inline: auto;
+  background: var(--paper-bg);
+  color: var(--paper-ink);
+  font-family: var(--ui);
+  font-size: 9.5pt;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  color-scheme: light;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--border), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.paper-page .hint { color: var(--paper-muted); padding: 0; }
+.paper-page .error-line { padding: 0; }
+.paper-num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92em;
+}
+
+/* ---- the dossier ---- */
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px 36px 28px;
+}
+.profile-page .hint, .profile-page .error-line { padding: 0; }
+
+.paper-masthead { display: flex; flex-direction: column; gap: 16px; }
+.paper-masthead-top {
+  display: flex;
+  align-items: baseline;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--paper-ink);
+}
+.paper-kicker {
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--paper-ink);
+}
+.paper-masthead-body { display: flex; align-items: flex-start; gap: 16px; }
+.paper-masthead-col { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.paper-title {
+  margin: 0;
+  font-size: 19pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.paper-subtitle {
+  margin-top: 4px;
+  font-size: 10pt;
+  color: var(--paper-muted);
+  white-space: pre-wrap;
+}
+.paper-rule { height: 1px; background: var(--paper-ink); }
+.paper-rule.light { margin-top: 12px; background: var(--paper-rule); }
+.paper-stats {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.paper-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 14px;
+  border-left: 1px solid var(--paper-rule);
+}
+.paper-stat:first-child { padding-left: 0; border-left: none; }
+.paper-stat-caption {
+  font-size: 6.5pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--paper-muted);
+  white-space: nowrap;
+}
+.paper-stat-value { font-size: 12pt; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.paper-stat-value.paper-num { font-size: 12pt; font-weight: 500; }
+.paper-bridge {
+  margin-top: 10px;
+  padding: 1px 0 1px 8px;
+  border-left: 2px solid currentColor;
+  font-size: 8.5pt;
+  font-weight: 600;
+}
+
+.paper-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 16px;
+  break-after: avoid;
+}
+.paper-heading-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.paper-heading h2 {
+  margin: 0;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--paper-ink);
+}
+.paper-heading-note { font-size: 8pt; color: var(--paper-muted); }
+
+.paper-fields {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 3px;
+  margin: 2px 0 0;
+}
+.paper-field { display: contents; }
+.paper-field dt { font-size: 8.5pt; color: var(--paper-muted); }
+.paper-field dd { margin: 0; font-size: 9.5pt; overflow-wrap: anywhere; }
+
+.paper-table {
+  width: 100%;
+  margin-top: 2px;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+}
+.paper-table th, .paper-table td {
+  padding: 4px 6px;
+  line-height: 1.4;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.paper-table th {
+  padding-block: 4px 3px;
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--paper-ink);
+  font-size: 6.5pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--paper-muted);
+}
+.paper-table td { border-bottom: 1px solid var(--paper-rule); }
+.paper-table tr { break-inside: avoid; }
+.paper-strong { font-weight: 600; }
+.paper-subline { font-family: var(--ui); font-size: 7.5pt; color: var(--paper-muted); }
+.paper-note {
+  margin: 2px 0 0;
+  padding: 1px 0 1px 8px;
+  border-left: 2px solid var(--paper-rule);
+  font-size: 8.5pt;
+  color: var(--paper-muted);
+}
+.paper-footer, .report-footer {
+  margin: 20px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--paper-rule);
+  font-size: 7.5pt;
+  color: var(--paper-muted);
+}
+
+/* ---- the case report ---- */
+/* A print preview wants a page's width, not a form's. */
+.report-dialog { width: min(720px, calc(100vw - 32px)); height: min(760px, calc(100dvh - 32px)); }
+.report-dialog .dialog-body { padding: 0; gap: 0; flex: 1; min-height: 0; }
+.report-bar .push { flex: none; }
+
+.report-page {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 36px 28px;
+}
+.report-title {
+  margin: 0;
+  font-size: 19pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.report-generated {
+  margin: 4px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--paper-ink);
+  font-size: 8.5pt;
+  color: var(--paper-muted);
+}
+.report-section {
+  margin-top: 16px;
+  break-inside: avoid-page;
+}
+.report-section h2 {
+  margin: 0 0 2px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--paper-ink);
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper-ink);
+  break-after: avoid;
+}
+.report-line {
+  margin: 0;
+  padding: 4px 0;
+  font-size: 9pt;
+  line-height: 1.45;
+  white-space: pre-line;
+  break-inside: avoid;
+}
+.report-line + .report-line { border-top: 1px solid var(--paper-rule); }
+.report-line b { font-weight: 600; }
+
+/* ==========================================================================
+   print: the sheet is the page — no stage, no shadow, no width cap
+   ========================================================================== */
+
+@media print {
+  #print-root .paper-page {
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

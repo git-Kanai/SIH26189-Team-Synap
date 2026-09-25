@@ -1,0 +1,9 @@
+# What the web version adds on top of the desktop app's PyQt5 + networkx.
+# The engine itself needs neither of these — it is the same code either way.
+fastapi
+uvicorn
+
+# Pulled in by fastapi.testclient, which web/conformance.py and
+# tools/suites/t_api.py drive the API through in-process. Listed explicitly
+# because the gate does not run without it.
+httpx

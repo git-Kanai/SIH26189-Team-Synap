@@ -1,0 +1,745 @@
+{
+  "cases": [
+    {
+      "fir_number": "05/17",
+      "district": "24 North Parganas",
+      "police_station": "Airport PS",
+      "year": "2017",
+      "sections_of_law": [
+        "323",
+        "380",
+        "506",
+        "120B IPC"
+      ],
+      "complainant": {
+        "name": "Ramesh Kumar",
+        "address": "Kalipark, Kolkata"
+      },
+      "accused": [
+        {
+          "name": "Anil Sharma",
+          "relation": "Son of D. Sharma"
+        },
+        {
+          "name": "Rakesh Adhikary",
+          "relation": "Unknown"
+        }
+      ],
+      "victims": [
+        {
+          "name": "Ramesh Kumar",
+          "relation": "Complainant / Victim"
+        }
+      ]
+    },
+    {
+      "fir_number": "12/18",
+      "district": "24 North Parganas",
+      "police_station": "Airport PS",
+      "year": "2018",
+      "sections_of_law": [
+        "379",
+        "411 IPC"
+      ],
+      "complainant": {
+        "name": "Sunita Devi",
+        "address": "Baguiati, Kolkata"
+      },
+      "accused": [
+        {
+          "name": "Anil Sharma",
+          "relation": "Same as above"
+        },
+        {
+          "name": "Manoj Dutta",
+          "relation": "Associate"
+        }
+      ],
+      "victims": [
+        {
+          "name": "Sunita Devi",
+          "relation": "Complainant / Victim"
+        }
+      ]
+    },
+    {
+      "fir_number": "21/19",
+      "district": "24 North Parganas",
+      "police_station": "Baguiati PS",
+      "year": "2019",
+      "sections_of_law": [
+        "392",
+        "397 IPC"
+      ],
+      "complainant": {
+        "name": "Provash Halder",
+        "address": "Baguiati, Kolkata"
+      },
+      "accused": [
+        {
+          "name": "Manoj Dutta",
+          "relation": "Repeat offender"
+        },
+        {
+          "name": "Suresh Yadav",
+          "relation": "Associate of Dutta"
+        }
+      ],
+      "victims": [
+        {
+          "name": "Provash Halder",
+          "relation": "Complainant / Victim"
+        }
+      ]
+    },
+    {
+      "fir_number": "08/20",
+      "district": "24 North Parganas",
+      "police_station": "Airport PS",
+      "year": "2020",
+      "sections_of_law": [
+        "420",
+        "467",
+        "468 IPC"
+      ],
+      "complainant": {
+        "name": "Kavita Roy",
+        "address": "Kalipark, Kolkata"
+      },
+      "accused": [
+        {
+          "name": "Rakesh Adhikary",
+          "relation": "Same as FIR 05/17"
+        },
+        {
+          "name": "Sarbani Das",
+          "relation": "Financier / facilitator"
+        }
+      ],
+      "victims": [
+        {
+          "name": "Kavita Roy",
+          "relation": "Complainant / Victim"
+        }
+      ]
+    }
+  ],
+  "unlinked_people": [],
+  "person_details_extra": {},
+  "manual_links": [
+    [
+      "Rakesh Adhikary",
+      "Suresh Yadav",
+      "associate"
+    ]
+  ],
+  "ingested_records": [
+    {
+      "source_type": "cdr_csv",
+      "source_file": "cdr_sample.csv",
+      "entities": [
+        {
+          "name": "Anil Sharma",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500001"
+          }
+        },
+        {
+          "name": "Manoj Dutta",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500002"
+          }
+        },
+        {
+          "name": "Rakesh Adhikary",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500003"
+          }
+        },
+        {
+          "name": "Sarbani Das",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500004"
+          }
+        }
+      ],
+      "events": [
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-01",
+          "attributes": {
+            "duration_sec": "120",
+            "row": 2
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-02",
+          "attributes": {
+            "duration_sec": "95",
+            "row": 3
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-03",
+          "attributes": {
+            "duration_sec": "140",
+            "row": 4
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-04",
+          "attributes": {
+            "duration_sec": "80",
+            "row": 5
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-05",
+          "attributes": {
+            "duration_sec": "110",
+            "row": 6
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-06",
+          "attributes": {
+            "duration_sec": "75",
+            "row": 7
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-07",
+          "attributes": {
+            "duration_sec": "130",
+            "row": 8
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-08",
+          "attributes": {
+            "duration_sec": "100",
+            "row": 9
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-09",
+          "attributes": {
+            "duration_sec": "45",
+            "row": 10
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Anil Sharma",
+          "relation": "called",
+          "timestamp": "2018-06-09",
+          "attributes": {
+            "duration_sec": "60",
+            "row": 11
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-09",
+          "attributes": {
+            "duration_sec": "30",
+            "row": 12
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Anil Sharma",
+          "relation": "called",
+          "timestamp": "2018-06-09",
+          "attributes": {
+            "duration_sec": "90",
+            "row": 13
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-09",
+          "attributes": {
+            "duration_sec": "50",
+            "row": 14
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Anil Sharma",
+          "relation": "called",
+          "timestamp": "2018-06-09",
+          "attributes": {
+            "duration_sec": "40",
+            "row": 15
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-09",
+          "attributes": {
+            "duration_sec": "70",
+            "row": 16
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Anil Sharma",
+          "relation": "called",
+          "timestamp": "2018-06-09",
+          "attributes": {
+            "duration_sec": "55",
+            "row": 17
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2018-06-09",
+          "attributes": {
+            "duration_sec": "65",
+            "row": 18
+          }
+        },
+        {
+          "from": "Rakesh Adhikary",
+          "to": "Sarbani Das",
+          "relation": "called",
+          "timestamp": "2018-07-01",
+          "attributes": {
+            "duration_sec": "60",
+            "row": 19
+          }
+        },
+        {
+          "from": "Sarbani Das",
+          "to": "Rakesh Adhikary",
+          "relation": "called",
+          "timestamp": "2018-07-01",
+          "attributes": {
+            "duration_sec": "45",
+            "row": 20
+          }
+        },
+        {
+          "from": "Rakesh Adhikary",
+          "to": "Sarbani Das",
+          "relation": "called",
+          "timestamp": "2018-07-02",
+          "attributes": {
+            "duration_sec": "50",
+            "row": 21
+          }
+        },
+        {
+          "from": "Sarbani Das",
+          "to": "Rakesh Adhikary",
+          "relation": "called",
+          "timestamp": "2018-07-02",
+          "attributes": {
+            "duration_sec": "55",
+            "row": 22
+          }
+        },
+        {
+          "from": "Rakesh Adhikary",
+          "to": "Sarbani Das",
+          "relation": "called",
+          "timestamp": "2018-07-03",
+          "attributes": {
+            "duration_sec": "40",
+            "row": 23
+          }
+        },
+        {
+          "from": "Sarbani Das",
+          "to": "Rakesh Adhikary",
+          "relation": "called",
+          "timestamp": "2018-07-03",
+          "attributes": {
+            "duration_sec": "65",
+            "row": 24
+          }
+        },
+        {
+          "from": "Rakesh Adhikary",
+          "to": "Sarbani Das",
+          "relation": "called",
+          "timestamp": "2018-07-04",
+          "attributes": {
+            "duration_sec": "70",
+            "row": 25
+          }
+        },
+        {
+          "from": "Sarbani Das",
+          "to": "Rakesh Adhikary",
+          "relation": "called",
+          "timestamp": "2018-07-04",
+          "attributes": {
+            "duration_sec": "35",
+            "row": 26
+          }
+        },
+        {
+          "from": "Rakesh Adhikary",
+          "to": "Sarbani Das",
+          "relation": "called",
+          "timestamp": "2018-07-05",
+          "attributes": {
+            "duration_sec": "60",
+            "row": 27
+          }
+        },
+        {
+          "from": "Sarbani Das",
+          "to": "Rakesh Adhikary",
+          "relation": "called",
+          "timestamp": "2018-07-05",
+          "attributes": {
+            "duration_sec": "50",
+            "row": 28
+          }
+        }
+      ]
+    },
+    {
+      "source_type": "financial_csv",
+      "source_file": "financial_sample.csv",
+      "entities": [
+        {
+          "name": "Manoj Dutta",
+          "type": "person",
+          "attributes": {
+            "account": "MD-ACC-2201"
+          }
+        },
+        {
+          "name": "Blue Star Traders",
+          "type": "organization",
+          "attributes": {
+            "account": "BST-ACC-7788"
+          }
+        },
+        {
+          "name": "Kavita Roy",
+          "type": "person",
+          "attributes": {
+            "account": "KR-ACC-3391"
+          }
+        },
+        {
+          "name": "Sunita Devi",
+          "type": "person",
+          "attributes": {
+            "account": "SD-ACC-4482"
+          }
+        },
+        {
+          "name": "Sarbani Das",
+          "type": "person",
+          "attributes": {
+            "account": "SB-ACC-5510"
+          }
+        },
+        {
+          "name": "Rakesh Adhikary",
+          "type": "person",
+          "attributes": {
+            "account": "RA-ACC-6621"
+          }
+        }
+      ],
+      "events": [
+        {
+          "from": "Manoj Dutta",
+          "to": "Blue Star Traders",
+          "relation": "transacted",
+          "timestamp": "2018-05-01",
+          "attributes": {
+            "amount": 900.0,
+            "transaction_type": "UPI",
+            "row": 2
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Blue Star Traders",
+          "relation": "transacted",
+          "timestamp": "2018-05-08",
+          "attributes": {
+            "amount": 1100.0,
+            "transaction_type": "UPI",
+            "row": 3
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Blue Star Traders",
+          "relation": "transacted",
+          "timestamp": "2018-05-15",
+          "attributes": {
+            "amount": 950.0,
+            "transaction_type": "UPI",
+            "row": 4
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Blue Star Traders",
+          "relation": "transacted",
+          "timestamp": "2018-05-22",
+          "attributes": {
+            "amount": 1200.0,
+            "transaction_type": "UPI",
+            "row": 5
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Blue Star Traders",
+          "relation": "transacted",
+          "timestamp": "2018-05-29",
+          "attributes": {
+            "amount": 1000.0,
+            "transaction_type": "UPI",
+            "row": 6
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Blue Star Traders",
+          "relation": "transacted",
+          "timestamp": "2018-06-05",
+          "attributes": {
+            "amount": 1050.0,
+            "transaction_type": "UPI",
+            "row": 7
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Blue Star Traders",
+          "relation": "transacted",
+          "timestamp": "2018-06-09",
+          "attributes": {
+            "amount": 450000.0,
+            "transaction_type": "Bank Transfer",
+            "row": 8
+          }
+        },
+        {
+          "from": "Kavita Roy",
+          "to": "Sunita Devi",
+          "relation": "transacted",
+          "timestamp": "2018-04-10",
+          "attributes": {
+            "amount": 700.0,
+            "transaction_type": "Cash Deposit",
+            "row": 9
+          }
+        },
+        {
+          "from": "Sarbani Das",
+          "to": "Rakesh Adhikary",
+          "relation": "transacted",
+          "timestamp": "2018-04-15",
+          "attributes": {
+            "amount": 1300.0,
+            "transaction_type": "Bank Transfer",
+            "row": 10
+          }
+        }
+      ]
+    },
+    {
+      "source_type": "cdr_csv",
+      "source_file": "cdr_tower_sample.csv",
+      "entities": [
+        {
+          "name": "Rakesh Adhikary",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500003"
+          }
+        },
+        {
+          "name": "Sarbani Das",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500004"
+          }
+        },
+        {
+          "name": "Manoj Dutta",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500002"
+          }
+        },
+        {
+          "name": "Suresh Yadav",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500005"
+          }
+        },
+        {
+          "name": "Anil Sharma",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500001"
+          }
+        },
+        {
+          "name": "Sunita Devi",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500006"
+          }
+        },
+        {
+          "name": "Kavita Roy",
+          "type": "phone",
+          "attributes": {
+            "phone_number": "9876500007"
+          }
+        }
+      ],
+      "events": [
+        {
+          "from": "Rakesh Adhikary",
+          "to": "Sarbani Das",
+          "relation": "called",
+          "timestamp": "2019-05-10 09:15:00",
+          "attributes": {
+            "duration_sec": "80",
+            "row": 2,
+            "tower_id": "TWR-014",
+            "tower_lat": 22.6545,
+            "tower_lon": 88.449
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Suresh Yadav",
+          "relation": "called",
+          "timestamp": "2019-05-10 09:20:00",
+          "attributes": {
+            "duration_sec": "40",
+            "row": 3,
+            "tower_id": "TWR-014",
+            "tower_lat": 22.6547,
+            "tower_lon": 88.4492
+          }
+        },
+        {
+          "from": "Sarbani Das",
+          "to": "Rakesh Adhikary",
+          "relation": "called",
+          "timestamp": "2019-05-10 09:40:00",
+          "attributes": {
+            "duration_sec": "65",
+            "row": 4,
+            "tower_id": "TWR-014",
+            "tower_lat": 22.6545,
+            "tower_lon": 88.449
+          }
+        },
+        {
+          "from": "Anil Sharma",
+          "to": "Manoj Dutta",
+          "relation": "called",
+          "timestamp": "2019-05-11 14:05:00",
+          "attributes": {
+            "duration_sec": "120",
+            "row": 5,
+            "tower_id": "TWR-021",
+            "tower_lat": 22.614,
+            "tower_lon": 88.4255
+          }
+        },
+        {
+          "from": "Manoj Dutta",
+          "to": "Anil Sharma",
+          "relation": "called",
+          "timestamp": "2019-05-11 14:30:00",
+          "attributes": {
+            "duration_sec": "95",
+            "row": 6,
+            "tower_id": "TWR-021",
+            "tower_lat": 22.614,
+            "tower_lon": 88.4255
+          }
+        },
+        {
+          "from": "Rakesh Adhikary",
+          "to": "Sarbani Das",
+          "relation": "called",
+          "timestamp": "2019-05-12 11:00:00",
+          "attributes": {
+            "duration_sec": "50",
+            "row": 7,
+            "tower_id": "TWR-032",
+            "tower_lat": 22.545,
+            "tower_lon": 88.33
+          }
+        },
+        {
+          "from": "Sunita Devi",
+          "to": "Kavita Roy",
+          "relation": "called",
+          "timestamp": "2019-05-12 11:05:00",
+          "attributes": {
+            "duration_sec": "30",
+            "row": 8,
+            "tower_id": "TWR-032",
+            "tower_lat": 22.5451,
+            "tower_lon": 88.3301
+          }
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "merges": [],
+    "verifications": []
+  }
+}
