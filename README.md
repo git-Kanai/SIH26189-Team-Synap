@@ -25,6 +25,7 @@ It exists as a **desktop application** (PyQt5) and a **browser client**
 - [Figures from the demo case file](#figures-from-the-demo-case-file)
 - [What it deliberately does not do](#what-it-deliberately-does-not-do)
 - [Technology](#technology)
+- [Team](#team)
 
 ---
 
@@ -554,6 +555,19 @@ Being explicit about this is the point. The tool's credibility rests on it.
 |---|---|
 | `main` | the desktop application |
 | `web` | the desktop application plus the FastAPI backend and the browser client |
+
+---
+
+## Team
+
+Built by **Team Synap** for Smart India Hackathon 2026 (**SIH26189**):
+
+- Abhinav Raj
+- Aastha Singh
+- Roushan Sinha
+- Anishk Senani
+- Aman Chaudhary
+- Kanai Lal Hansda
 
 ---
 
